@@ -1,7 +1,14 @@
-import os
+"""Write the series entry to /output/entry.txt."""
 
-ENTRY = open(os.path.join(os.path.dirname(__file__), "entry.txt"), encoding="utf-8").read().strip()
+from pathlib import Path
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(ENTRY)
+
+def main() -> None:
+    source = Path(__file__).resolve().parent / "entry.txt"
+    destination = Path("/output/entry.txt")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
